@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import WalletErrorToast from './components/WalletErrorToast';
 import Home from './pages/Home';
 import Properties from './pages/Properties';
 import PropertyDetail from './pages/PropertyDetail';
@@ -17,6 +18,7 @@ function App() {
     <Router>
       <div className="min-h-screen flex flex-col">
         <Navbar />
+        <WalletErrorToast />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />

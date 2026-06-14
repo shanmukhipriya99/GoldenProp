@@ -52,7 +52,13 @@ export function useWallet() {
     initializeWallet();
   }, []);
 
+  const clearError = useCallback(() => {
+    setState((prev) => ({ ...prev, error: null }));
+  }, [setState]);
+
   const connect = useCallback(async () => {
+    setState((prev) => ({ ...prev, error: null }));
+
     if (!window.ethereum) {
       setState((prev) => ({
         ...prev,
@@ -85,6 +91,7 @@ export function useWallet() {
     isConnecting: state.isConnecting,
     error: state.error,
     connect,
+    clearError,
     isConnected: Boolean(state.address),
   };
 }
