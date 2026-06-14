@@ -1,10 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiArrowRight, FiUser, FiClock } from 'react-icons/fi';
-import { FaWallet, FaStore, FaMoneyBillWave, FaExchangeAlt, FaChartLine, FaLock, FaUserCog, FaCoins } from 'react-icons/fa';
+import {
+  FiArrowRight,
+  FiUser,
+  FiClock,
+  FiChevronDown,
+  FiChevronUp,
+} from 'react-icons/fi';
+import { FaStore, FaMoneyBillWave, FaExchangeAlt, FaChartLine, FaLock, FaUserCog, FaCoins, FaWallet } from 'react-icons/fa';
+import ConnectWalletButton from '../components/ConnectWalletButton';
 import { SiEthereum } from 'react-icons/si';
-import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 
 function Home() {
   const [openSections, setOpenSections] = useState({});
@@ -213,9 +219,9 @@ function Home() {
   };
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[420px] sm:min-h-[500px] lg:h-[600px] flex items-center justify-center overflow-hidden py-12 sm:py-0">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"
@@ -227,13 +233,13 @@ function Home() {
 
         <div className="relative container text-center text-white space-y-8">
           <motion.div
-            className="glass-section p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
+            className="glass-section p-6 sm:p-8 md:p-12 max-w-4xl mx-auto bg-sapphire-900/50 backdrop-blur-lg border border-white/20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
             <motion.h1
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white drop-shadow-lg text-center"
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-white drop-shadow-lg text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -241,7 +247,7 @@ function Home() {
               Invest and Trade in Real Estate with Cryptocurrency
             </motion.h1>
             <motion.p
-              className="text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md"
+              className="text-base sm:text-lg md:text-xl max-w-2xl mx-auto text-white/90 drop-shadow-md px-2 sm:px-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -414,7 +420,7 @@ function Home() {
         <div className="glass-section bg-gradient-to-br from-primary-600 to-primary-700 p-8 md:p-12 text-white text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent"></div>
           <div className="relative">
-            <h2 className="text-3xl font-bold mb-4">Ready to Start Investing?</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">Ready to Start Investing?</h2>
             <p className="text-lg mb-8 max-w-2xl mx-auto text-white/95 drop-shadow-sm">
               Join thousands of investors already earning passive income through tokenized real estate.
             </p>
@@ -425,12 +431,11 @@ function Home() {
               >
                 Browse Properties
               </Link>
-              <button
+              <ConnectWalletButton
+                label="Connect Wallet"
+                showIcon
                 className="btn bg-gradient-to-r from-primary-700 to-primary-800 hover:from-primary-800 hover:to-primary-900"
-              >
-                <FaWallet className="mr-2" />
-                Connect Wallet
-              </button>
+              />
             </div>
           </div>
         </div>
@@ -458,10 +463,10 @@ function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-lg shadow-md overflow-hidden"
+              className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full"
             >
-              <Link to={`/blog/${post.slug}`}>
-                <div className="relative h-48">
+              <Link to={`/blog/${post.slug}`} className="flex flex-col h-full">
+                <div className="relative h-48 shrink-0">
                   <img
                     src={post.image}
                     alt={post.title}
@@ -471,8 +476,8 @@ function Home() {
                     {categories.find(c => c.id === post.category)?.name}
                   </div>
                 </div>
-                <div className="p-6">
-                  <h2 className="text-xl font-semibold mb-3 hover:text-primary-600 transition-colors">
+                <div className="p-6 flex flex-col flex-1">
+                  <h2 className="text-lg sm:text-xl font-semibold mb-3 hover:text-primary-600 transition-colors line-clamp-3">
                     {post.title}
                   </h2>
                   <p className="text-secondary-600 mb-4">
@@ -512,7 +517,7 @@ function Home() {
                         className="w-full flex justify-between items-center text-left"
                         onClick={() => toggleSection(section.title, questionIndex)}
                       >
-                        <span className="font-medium">{item.question}</span>
+                        <span className="font-medium text-sm sm:text-base pr-2">{item.question}</span>
                         {openSections[`${section.title}-${questionIndex}`] ? (
                           <FiChevronUp className="flex-shrink-0 ml-4" />
                         ) : (
